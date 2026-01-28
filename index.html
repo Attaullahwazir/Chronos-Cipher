@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Chronos Cipher - Narrative Puzzle Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="chronos-logo">
+                <div class="cipher-wheel">
+                    <div class="wheel-ring outer"></div>
+                    <div class="wheel-ring middle"></div>
+                    <div class="wheel-ring inner"></div>
+                    <div class="wheel-core"></div>
+                </div>
+                <h1>CHRONOS CIPHER</h1>
+                <p>Decipher the mysteries of time</p>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-background">
+            <div class="floating-glyphs"></div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <h1>CHRONOS CIPHER</h1>
+                <p>Welcome, Guardian of Time</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="menu-btn primary" onclick="startStoryMode()">
+                    <span class="btn-icon">📜</span>
+                    <span>Story Mode</span>
+                </button>
+                <button class="menu-btn secondary" onclick="startTrainingMode()">
+                    <span class="btn-icon">🎯</span>
+                    <span>Training Mode</span>
+                </button>
+                <button class="menu-btn secondary" onclick="openDifficultySelection()">
+                    <span class="btn-icon">🎚️</span>
+                    <span>Difficulty Level</span>
+                </button>
+                <button class="menu-btn secondary" onclick="openSanctuary()">
+                    <span class="btn-icon">🏛️</span>
+                    <span>Sanctuary</span>
+                </button>
+                <button class="menu-btn secondary" onclick="openDailyChallenge()">
+                    <span class="btn-icon">⏰</span>
+                    <span>Daily Challenge</span>
+                </button>
+                <button class="menu-btn tertiary" onclick="openSettings()">
+                    <span class="btn-icon">⚙️</span>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sanctuary Hub -->
+    <div id="sanctuary" class="screen">
+        <div class="sanctuary-background">
+            <div class="sanctuary-architecture"></div>
+        </div>
+        <div class="sanctuary-content">
+            <div class="sanctuary-header">
+                <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                <h1>Sanctuary of Time</h1>
+            </div>
+            <div class="sanctuary-grid">
+                <div class="sanctuary-section">
+                    <div class="section-icon">🏺</div>
+                    <h3>Artifacts</h3>
+                    <div class="artifact-display">
+                        <div class="artifact-slot" data-artifact="celestine-compass">
+                            <div class="artifact-icon">🧭</div>
+                            <span>Celestine Compass</span>
+                        </div>
+                        <div class="artifact-slot locked">
+                            <div class="artifact-icon">🔒</div>
+                            <span>Oracle's Tiles</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sanctuary-section">
+                    <div class="section-icon">📚</div>
+                    <h3>Codex</h3>
+                    <div class="codex-entries">
+                        <div class="codex-entry unlocked">
+                            <h4>Hellenistic Astronomy</h4>
+                            <p>Ancient knowledge of celestial navigation...</p>
+                        </div>
+                        <div class="codex-entry locked">
+                            <h4>Renaissance Mathematics</h4>
+                            <p>Locked - Complete more artifacts</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sanctuary-section">
+                    <div class="section-icon">🔧</div>
+                    <h3>Upgrades</h3>
+                    <div class="upgrade-list">
+                        <div class="upgrade-item">
+                            <span>Archives (Extra Undo)</span>
+                            <button class="upgrade-btn">50 Shards</button>
+                        </div>
+                        <div class="upgrade-item">
+                            <span>Lenses (Color Filters)</span>
+                            <button class="upgrade-btn">75 Shards</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Mode -->
+    <div id="story-mode" class="screen">
+        <div class="story-background">
+            <div class="scene-visual" id="current-scene"></div>
+        </div>
+        <div class="story-content">
+            <div class="story-header">
+                <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                <div class="story-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="story-progress"></div>
+                    </div>
+                    <span>Artifact Progress</span>
+                </div>
+            </div>
+            <div class="story-narrative">
+                <div class="narrative-text" id="narrative-text">
+                    You stand before the ancient Celestine Compass, its golden surface gleaming in the torchlight. Four mysterious symbols surround the central dial, each representing a different aspect of time and space...
+                </div>
+                <div class="narrative-actions">
+                    <button class="action-btn" onclick="startPuzzleSequence()">Examine the Compass</button>
+                    <button class="action-btn secondary" onclick="viewCodex()">Study Ancient Texts</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Puzzle Interface -->
+    <div id="puzzle-interface" class="screen">
+        <div class="puzzle-header">
+            <button class="back-btn" onclick="exitPuzzle()">← Back</button>
+            <div class="puzzle-info">
+                <h3 id="puzzle-title">Scribe's Prism</h3>
+                <div class="puzzle-type" id="puzzle-type">Logic Puzzle</div>
+            </div>
+            <div class="hints-section">
+                <div class="insight-shards">
+                    <span class="shard-icon">💎</span>
+                    <span id="shard-count">25</span>
+                </div>
+                <button class="hint-btn" onclick="requestHint()">💡 Hint</button>
+            </div>
+        </div>
+        <div class="puzzle-content">
+            <div class="puzzle-instructions" id="puzzle-instructions">
+                Route the light beam through the prisms to illuminate all three glyph targets. Each prism can rotate to change the light's direction.
+            </div>
+            <div class="puzzle-area" id="puzzle-area">
+                <!-- Puzzle content will be dynamically generated -->
+            </div>
+            <div class="puzzle-controls">
+                <button class="control-btn" onclick="resetPuzzle()">🔄 Reset</button>
+                <button class="control-btn" onclick="checkSolution()">✓ Check</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chrono-Wheel Cipher -->
+    <div id="chrono-wheel" class="screen">
+        <div class="cipher-background">
+            <div class="mystical-aura"></div>
+        </div>
+        <div class="cipher-content">
+            <div class="cipher-header">
+                <button class="back-btn" onclick="exitCipher()">← Back</button>
+                <h2>Master Cipher Assembly</h2>
+                <p>Align the rings to reveal the ancient secret</p>
+            </div>
+            <div class="chrono-wheel-container">
+                <div class="chrono-wheel" id="chrono-wheel-element">
+                    <div class="wheel-ring outer-ring" data-ring="outer">
+                        <div class="ring-segment" data-position="0">0°</div>
+                        <div class="ring-segment" data-position="1">90°</div>
+                        <div class="ring-segment" data-position="2">180°</div>
+                        <div class="ring-segment" data-position="3">270°</div>
+                    </div>
+                    <div class="wheel-ring middle-ring" data-ring="middle">
+                        <div class="ring-segment" data-position="0">N</div>
+                        <div class="ring-segment" data-position="1">E</div>
+                        <div class="ring-segment" data-position="2">S</div>
+                        <div class="ring-segment" data-position="3">W</div>
+                    </div>
+                    <div class="wheel-ring inner-ring" data-ring="inner">
+                        <div class="ring-segment" data-position="0">α</div>
+                        <div class="ring-segment" data-position="1">β</div>
+                        <div class="ring-segment" data-position="2">γ</div>
+                        <div class="ring-segment" data-position="3">δ</div>
+                    </div>
+                    <div class="wheel-core">
+                        <div class="core-symbol">⚡</div>
+                    </div>
+                </div>
+                <div class="fragment-display">
+                    <div class="fragment-item" data-fragment="logic">
+                        <span class="fragment-icon">🔺</span>
+                        <span class="fragment-value" id="logic-fragment">45°</span>
+                    </div>
+                    <div class="fragment-item" data-fragment="spatial">
+                        <span class="fragment-icon">📍</span>
+                        <span class="fragment-value" id="spatial-fragment">N-2</span>
+                    </div>
+                    <div class="fragment-item" data-fragment="memory">
+                        <span class="fragment-icon">🧠</span>
+                        <span class="fragment-value" id="memory-fragment">α-β-γ</span>
+                    </div>
+                    <div class="fragment-item" data-fragment="math">
+                        <span class="fragment-icon">🔢</span>
+                        <span class="fragment-value" id="math-fragment">7</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cipher-controls">
+                <button class="cipher-btn" onclick="rotateRing('outer')">Rotate Outer</button>
+                <button class="cipher-btn" onclick="rotateRing('middle')">Rotate Middle</button>
+                <button class="cipher-btn" onclick="rotateRing('inner')">Rotate Inner</button>
+                <button class="cipher-btn primary" onclick="attemptCipher()">Attempt Cipher</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Mode -->
+    <div id="training-mode" class="screen">
+        <div class="training-background">
+            <div class="training-visual"></div>
+        </div>
+        <div class="training-content">
+            <div class="training-header">
+                <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                <h1>Training Grounds</h1>
+                <p>Hone your cognitive skills</p>
+            </div>
+            <div class="skill-tracks">
+                <div class="skill-track" data-skill="logic">
+                    <div class="track-icon">🧩</div>
+                    <h3>Logic</h3>
+                    <div class="skill-rating">Rating: <span id="logic-rating">1200</span></div>
+                    <button class="track-btn" onclick="startTraining('logic')">Train Logic</button>
+                </div>
+                <div class="skill-track" data-skill="spatial">
+                    <div class="track-icon">🎯</div>
+                    <h3>Spatial</h3>
+                    <div class="skill-rating">Rating: <span id="spatial-rating">1100</span></div>
+                    <button class="track-btn" onclick="startTraining('spatial')">Train Spatial</button>
+                </div>
+                <div class="skill-track" data-skill="memory">
+                    <div class="track-icon">🧠</div>
+                    <h3>Memory</h3>
+                    <div class="skill-rating">Rating: <span id="memory-rating">1300</span></div>
+                    <button class="track-btn" onclick="startTraining('memory')">Train Memory</button>
+                </div>
+                <div class="skill-track" data-skill="math">
+                    <div class="track-icon">🔢</div>
+                    <h3>Mathematics</h3>
+                    <div class="skill-rating">Rating: <span id="math-rating">1150</span></div>
+                    <button class="track-btn" onclick="startTraining('math')">Train Math</button>
+                </div>
+            </div>
+            <div class="training-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Cognitive Quotient</span>
+                    <span class="stat-value" id="cq-score">1187</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Insight Shards</span>
+                    <span class="stat-value" id="total-shards">25</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection -->
+    <div id="difficulty-selection" class="screen">
+        <div class="difficulty-content">
+            <div class="difficulty-header">
+                <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                <h1>Select Difficulty Level</h1>
+                <p>Choose your challenge level to match your skill</p>
+            </div>
+            <div class="difficulty-levels">
+                <div class="difficulty-level" data-level="1">
+                    <div class="level-icon">🌱</div>
+                    <h3>Novice</h3>
+                    <p>Simple puzzles, generous hints</p>
+                    <div class="level-details">
+                        <span>• 3-4 puzzle elements</span>
+                        <span>• Clear visual cues</span>
+                        <span>• Unlimited hints</span>
+                    </div>
+                    <button class="level-btn" onclick="selectDifficulty(1)">Select</button>
+                </div>
+                <div class="difficulty-level" data-level="2">
+                    <div class="level-icon">🌿</div>
+                    <h3>Apprentice</h3>
+                    <p>Moderate complexity, some guidance</p>
+                    <div class="level-details">
+                        <span>• 4-5 puzzle elements</span>
+                        <span>• Some visual hints</span>
+                        <span>• 5 hints per puzzle</span>
+                    </div>
+                    <button class="level-btn" onclick="selectDifficulty(2)">Select</button>
+                </div>
+                <div class="difficulty-level current" data-level="3">
+                    <div class="level-icon">🌳</div>
+                    <h3>Guardian</h3>
+                    <p>Balanced challenge, standard hints</p>
+                    <div class="level-details">
+                        <span>• 5-6 puzzle elements</span>
+                        <span>• Minimal hints</span>
+                        <span>• 3 hints per puzzle</span>
+                    </div>
+                    <button class="level-btn active" onclick="selectDifficulty(3)">Current</button>
+                </div>
+                <div class="difficulty-level" data-level="4">
+                    <div class="level-icon">🏔️</div>
+                    <h3>Master</h3>
+                    <p>Complex puzzles, limited help</p>
+                    <div class="level-details">
+                        <span>• 6-7 puzzle elements</span>
+                        <span>• No visual hints</span>
+                        <span>• 1 hint per puzzle</span>
+                    </div>
+                    <button class="level-btn" onclick="selectDifficulty(4)">Select</button>
+                </div>
+                <div class="difficulty-level" data-level="5">
+                    <div class="level-icon">⚡</div>
+                    <h3>Legend</h3>
+                    <p>Ultimate challenge, no assistance</p>
+                    <div class="level-details">
+                        <span>• 7+ puzzle elements</span>
+                        <span>• No hints available</span>
+                        <span>• Time pressure</span>
+                    </div>
+                    <button class="level-btn" onclick="selectDifficulty(5)">Select</button>
+                </div>
+            </div>
+            <div class="difficulty-info">
+                <h3>Current Settings</h3>
+                <div class="current-settings">
+                    <div class="setting-item">
+                        <span>Difficulty Level:</span>
+                        <span id="current-difficulty">Guardian (3)</span>
+                    </div>
+                    <div class="setting-item">
+                        <span>Puzzle Complexity:</span>
+                        <span id="current-complexity">5-6 elements</span>
+                    </div>
+                    <div class="setting-item">
+                        <span>Available Hints:</span>
+                        <span id="current-hints">3 per puzzle</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="screen">
+        <div class="settings-content">
+            <div class="settings-header">
+                <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                <h1>Settings</h1>
+            </div>
+            <div class="settings-sections">
+                <div class="settings-section">
+                    <h3>Accessibility</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="no-timer"> No Timer Mode
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="high-contrast"> High Contrast
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="dyslexia-font"> Dyslexia-Friendly Font
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="reduced-motion"> Reduced Motion
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Audio</h3>
+                    <div class="setting-item">
+                        <label>
+                            <span>Master Volume</span>
+                            <input type="range" id="master-volume" min="0" max="100" value="70">
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="sound-effects"> Sound Effects
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="background-music"> Background Music
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Challenge -->
+    <div id="daily-challenge" class="screen">
+        <div class="challenge-content">
+            <div class="challenge-header">
+                <button class="back-btn" onclick="showMainMenu()">← Back</button>
+                <h1>Daily Chronos Challenge</h1>
+                <div class="challenge-timer">
+                    <span id="challenge-time">23:45:12</span>
+                    <span>until reset</span>
+                </div>
+            </div>
+            <div class="challenge-info">
+                <div class="challenge-modifier">
+                    <span class="modifier-icon">⚡</span>
+                    <span>Today's Modifier: No Textual Hints</span>
+                </div>
+                <div class="challenge-puzzles">
+                    <div class="challenge-puzzle completed">
+                        <span class="puzzle-icon">🧩</span>
+                        <span>Logic Puzzle</span>
+                        <span class="completion-status">✓</span>
+                    </div>
+                    <div class="challenge-puzzle current">
+                        <span class="puzzle-icon">🎯</span>
+                        <span>Spatial Puzzle</span>
+                        <span class="completion-status">→</span>
+                    </div>
+                    <div class="challenge-puzzle locked">
+                        <span class="puzzle-icon">🧠</span>
+                        <span>Memory Puzzle</span>
+                        <span class="completion-status">🔒</span>
+                    </div>
+                </div>
+            </div>
+            <div class="challenge-rewards">
+                <h3>Rewards</h3>
+                <div class="reward-item">
+                    <span class="reward-icon">💎</span>
+                    <span>50 Insight Shards</span>
+                </div>
+                <div class="reward-item">
+                    <span class="reward-icon">🎨</span>
+                    <span>Sanctuary Skin</span>
+                </div>
+            </div>
+            <button class="challenge-btn" onclick="startDailyChallenge()">Begin Challenge</button>
+        </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hint-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insight Available</h3>
+                <button class="close-btn" onclick="closeHintModal()">×</button>
+            </div>
+            <div class="hint-tiers">
+                <div class="hint-tier" data-tier="insight">
+                    <div class="tier-header">
+                        <span class="tier-icon">💡</span>
+                        <span class="tier-name">Insight</span>
+                        <span class="tier-cost">Free</span>
+                    </div>
+                    <p class="tier-description">General concept and approach</p>
+                </div>
+                <div class="hint-tier" data-tier="step">
+                    <div class="tier-header">
+                        <span class="tier-icon">👆</span>
+                        <span class="tier-name">Step</span>
+                        <span class="tier-cost">5 Shards</span>
+                    </div>
+                    <p class="tier-description">Next specific move</p>
+                </div>
+                <div class="hint-tier" data-tier="reveal">
+                    <div class="tier-header">
+                        <span class="tier-icon">🔍</span>
+                        <span class="tier-name">Reveal</span>
+                        <span class="tier-cost">15 Shards</span>
+                    </div>
+                    <p class="tier-description">Answer component</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-animation">
+                <div class="success-icon">✨</div>
+                <h3>Puzzle Solved!</h3>
+                <p id="success-message">You've earned a Logic Key fragment!</p>
+            </div>
+            <div class="success-rewards">
+                <div class="reward-item">
+                    <span class="reward-icon">💎</span>
+                    <span id="reward-shards">+5 Insight Shards</span>
+                </div>
+                <div class="reward-item">
+                    <span class="reward-icon">🔺</span>
+                    <span id="reward-fragment">Logic Key: 45°</span>
+                </div>
+            </div>
+            <button class="success-btn" onclick="closeSuccessModal()">Continue</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
